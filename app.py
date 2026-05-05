@@ -3,8 +3,10 @@ import tensorflow as tf
 import numpy as np
 from PIL import Image
 
-# Load the trained model
-model = tf.keras.models.load_model('potatoes.h5')
+model = tf.keras.models.load_model(
+    "potatoes.h5",
+    compile=False   # 🔥 VERY IMPORTANT FIX
+)
 class_names = ['Early Blight', 'Late Blight', 'Healthy']
 
 def classify_potato_leaf(image):
